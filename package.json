@@ -1,0 +1,22 @@
+{
+  "name": "renovate-local",
+  "version": "0.2.0",
+  "description": "Run Renovate against a local Git repository without a Git host (unsupported workaround)",
+  "type": "module",
+  "bin": {
+    "renovate-local": "bin/renovate-local.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "engines": {
+    "node": "^24.22.3 || ^26.13.1"
+  },
+  "dependencies": {
+    "renovate": "45.39.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/red-arg/renovate-local.git"
+  }
+}
