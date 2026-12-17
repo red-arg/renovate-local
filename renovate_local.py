@@ -11,8 +11,10 @@ UNSUPPORTED WORKAROUND. It depends on how Renovate talks to Gitea today.
 Tested with Renovate 45.39.1 on Linux only.
 
 Usage:
-  python renovate_local.py --rules targets.json [--repo PATH] [--base BRANCH] [--group NAME]
-                           [--config extra.json] [--renovate "npx --yes renovate"] [--expose-env]
+  renovate-local --rules targets.json [--repo PATH] [--base BRANCH] [--group NAME]
+                 [--config extra.json] [--renovate "npx --yes renovate"] [--expose-env]
+
+  (Without installing: python renovate_local.py --rules targets.json ...)
 
 targets.json maps package name to the exact target version, for example:
   {"org.apache.commons:commons-text": "1.10.0", "Newtonsoft.Json": "13.0.1", "urllib3": "2.0.7"}
@@ -39,6 +41,14 @@ from pathlib import Path
 OWNER = "local"
 BOT = {"id": 1, "login": "renovate-local", "username": "renovate-local",
        "full_name": "Renovate Local", "email": "renovate-local@example.com"}
+
+
+def installed_version():
+    try:
+        from importlib.metadata import version
+        return version("renovate-local")
+    except Exception:  # running the file directly, not installed as a package
+        return "(not installed as a package)"
 
 
 def git(repo, *args):
@@ -132,7 +142,9 @@ def to_package_rules(targets, group):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Run Renovate against a local Git repository without a Git host.")
+    ap = argparse.ArgumentParser(prog="renovate-local",
+                                 description="Run Renovate against a local Git repository without a Git host.")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {installed_version()}")
     ap.add_argument("--rules", required=True, help="JSON file mapping package name to exact target version")
     ap.add_argument("--repo", default=".", help="path to the local Git repository (default: current directory)")
     ap.add_argument("--base", help="branch to start from (default: the branch that is checked out)")

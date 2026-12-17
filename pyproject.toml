@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "renovate-local"
+version = "0.1.0"
+description = "Run Renovate against a local Git repository without a Git host (unsupported workaround)"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/red-arg/renovate-local"
+
+[project.scripts]
+renovate-local = "renovate_local:main"
+
+[tool.setuptools]
+py-modules = ["renovate_local"]
